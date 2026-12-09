@@ -238,7 +238,7 @@ plt.savefig(
     OUTPUT_DIR / 'confusion_matrix_naive_bayes.png',
     dpi=300
 )
-
+plt.show()
 plt.close()
 
 
@@ -275,7 +275,7 @@ plt.savefig(
     OUTPUT_DIR / 'confusion_matrix_knn.png',
     dpi=300
 )
-
+plt.show()
 plt.close()
 
 
@@ -307,6 +307,7 @@ plt.savefig(
     dpi=300
 )
 
+plt.show()
 plt.close()
 
 
