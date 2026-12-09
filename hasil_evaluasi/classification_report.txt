@@ -1,0 +1,22 @@
+CLASSIFICATION REPORT NAIVE BAYES
+==================================================
+              precision    recall  f1-score   support
+
+     Negatif     0.8287    0.8740    0.8508      1373
+     Positif     0.9470    0.9258    0.9363      3342
+
+    accuracy                         0.9107      4715
+   macro avg     0.8879    0.8999    0.8935      4715
+weighted avg     0.9126    0.9107    0.9114      4715
+
+
+CLASSIFICATION REPORT KNN
+==================================================
+              precision    recall  f1-score   support
+
+     Negatif     0.8294    0.6977    0.7579      1373
+     Positif     0.8834    0.9411    0.9113      3342
+
+    accuracy                         0.8702      4715
+   macro avg     0.8564    0.8194    0.8346      4715
+weighted avg     0.8677    0.8702    0.8667      4715
