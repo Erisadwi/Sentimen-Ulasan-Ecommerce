@@ -97,7 +97,7 @@ df.columns = ['id_ulasan', 'nama_pengguna', 'ulasan', 'rating', 'tanggal', 'juml
 # Mengubah format tanggal
 df['tanggal'] = df['tanggal'].apply(convert_to_wib)
 
-# Filter ketat rentang Oktober 2026
+# Filter rentang Oktober 2026
 df_filtered = df[(df['tanggal'] >= START_DATE) & (df['tanggal'] < END_DATE)].copy()
 
 # Menghapus ulasan kosong/null
@@ -129,15 +129,12 @@ df_filtered = df_filtered[df_filtered['sentimen'] != 'Netral'].copy()
 # ==============================================================================
 # 6. MENYIMPAN DATASET MENTAH HASIL SCRAPING
 # ==============================================================================
-
-# Membuat folder 'dataset' sejajar dengan folder 'src' (naik 1 tingkat via '../')
 os.makedirs('../dataset', exist_ok=True)
 
 df_filtered = df_filtered.sort_values(by='tanggal')
 df_excel = df_filtered.copy()
 df_excel['tanggal'] = df_excel['tanggal'].dt.tz_localize(None)
 
-# Simpan CSV dan Excel Mentah
 df_excel.to_csv('../dataset/ulasan_shopee_oktober_2026.csv', index=False, encoding='utf-8-sig')
 df_excel.to_excel('../dataset/ulasan_shopee_oktober_2026.xlsx', index=False)
 
@@ -160,7 +157,7 @@ print("==================================================")
 print("       2. TAHAP PRAPEMROSESAN DATA TEKS           ")
 print("==================================================")
 
-# A. Kamus Normalisasi Kata Slang / Typo (Dapat ditambah sesuai kebutuhan)
+# A. Kamus Normalisasi Kata Slang / Typo 
 kamus_normalisasi = {
     'bgt': 'banget',
     'bgus': 'bagus',
@@ -184,7 +181,7 @@ kamus_normalisasi = {
     'ongkirr': 'ongkir'
 }
 
-# B. Daftar Stopwords (Kata Hubung/Tugas yang Dieliminasi)
+# B. Daftar Stopwords 
 stopwords_indonesia = set([
     'yang', 'di', 'ke', 'dari', 'ini', 'itu', 'dan', 'atau', 
     'dengan', 'untuk', 'pada', 'adalah', 'sebagai', 'akan', 
